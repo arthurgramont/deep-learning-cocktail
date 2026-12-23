@@ -5,8 +5,8 @@ Deep learning labs, and a "smart cocktail shaker" that recognizes a fruit or veg
 ## Smart shaker (`shaker_ia/`)
 
 - `train_cocktail.ipynb` trains an image classifier based on MobileNetV3 Small, with PyTorch, on 36 ingredient classes.
-- `frontend/` runs the exported ONNX model in the browser with ONNX Runtime Web.
-- `app_cocktail.py` is a FastAPI service that runs the same model on the server, through `POST /predict`.
+- `app_cocktail.py` is a FastAPI service that runs the exported ONNX model, through `POST /predict`.
+- `frontend/` is a web page that sends webcam frames to the API and shows the ingredient and its recipe.
 
 The training images are not included. The notebook expects them in `dataset/train`, `dataset/validation` and `dataset/test`.
 
@@ -21,7 +21,14 @@ The training images are not included. The notebook expects them in `dataset/trai
 
 ## Getting started
 
-Run the shaker in the browser:
+Start the API with Docker, from the repository root:
+
+```bash
+docker build -f shaker_ia/Dockerfile -t shaker-ia .
+docker run -p 8000:8000 shaker-ia
+```
+
+In another terminal, serve the web page:
 
 ```bash
 cd shaker_ia/frontend
@@ -29,13 +36,6 @@ python3 -m http.server 8080
 ```
 
 Then open <http://localhost:8080> and allow the webcam.
-
-Run the API with Docker, from the repository root:
-
-```bash
-docker build -f shaker_ia/Dockerfile -t shaker-ia .
-docker run -p 8000:8000 shaker-ia
-```
 
 To run the notebooks, install the dependencies with `pip install -r requirements.txt`, then open them in Jupyter.
 
